@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect, type ReactNode } from 'react';
-import { Input } from '@/components/ui/input';
+import { type ReactNode, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 
 interface PasswordProtectionProps {
   children: ReactNode;
@@ -60,7 +60,7 @@ export function PasswordProtection({ children }: PasswordProtectionProps) {
 
   // 显示密码输入页面
   return (
-    <div className="flex min-h-svh items-center justify-center bg-background">
+    <div className="bg-background flex min-h-svh items-center justify-center">
       <div className="w-full max-w-md space-y-6 p-6">
         <div className="space-y-2 text-center">
           <h1 className="text-3xl font-bold">Voice Room</h1>
@@ -80,9 +80,7 @@ export function PasswordProtection({ children }: PasswordProtectionProps) {
               className="h-12"
               autoFocus
             />
-            {error && (
-              <p className="text-sm text-destructive">{error}</p>
-            )}
+            {error && <p className="text-destructive text-sm">{error}</p>}
           </div>
 
           <Button type="submit" className="h-12 w-full" size="lg">

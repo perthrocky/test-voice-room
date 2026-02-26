@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.describe('密码保护功能测试', () => {
   const BASE_URL = 'http://localhost:3000';

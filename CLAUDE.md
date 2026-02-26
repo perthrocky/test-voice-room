@@ -41,6 +41,7 @@ pnpm shadcn:install
 ## Environment Setup
 
 The app requires a `.env.local` file with LiveKit credentials (see `.env.example`):
+
 - `LIVEKIT_API_KEY` - LiveKit API key
 - `LIVEKIT_API_SECRET` - LiveKit API secret
 - `LIVEKIT_URL` - LiveKit server URL (e.g., `wss://<project>.livekit.cloud`)
@@ -87,10 +88,12 @@ components/
 ### Configuration
 
 The app is configured via `app-config.ts` which exports:
+
 - `AppConfig` interface - TypeScript type for configuration
 - `APP_CONFIG_DEFAULTS` - Default configuration values
 
 Configuration controls:
+
 - Branding (logo, company name, colors, button text)
 - Feature flags (chat input, video input, screen share, pre-connect buffer)
 - Audio visualizer settings (type, colors, dimensions)
@@ -112,6 +115,7 @@ These components require access to the LiveKit session context provided by `Agen
 The project uses `@/*` as an alias pointing to the project root (configured in `tsconfig.json`).
 
 Examples:
+
 - `@/components/app/app.tsx`
 - `@/app-config`
 - `@/lib/utils`
@@ -126,6 +130,7 @@ Examples:
 ### Audio Visualizers
 
 The app supports multiple visualizer types configured in `app-config.ts`:
+
 - `bar` - Vertical bars (default)
 - `grid` - Dot grid pattern
 - `radial` - Circular bars
@@ -139,6 +144,7 @@ Each type has specific configuration options (e.g., `audioVisualizerBarCount`, `
 ### Session Context Access
 
 Components need session data should use LiveKit hooks:
+
 - `useSessionContext()` - Access the session object
 - `useSessionMessages()` - Access transcript messages
 - `useAgentState()` - Access agent state (Agents UI)
@@ -146,6 +152,7 @@ Components need session data should use LiveKit hooks:
 ### Agent Dispatch
 
 The app supports two dispatch modes (configured via `AGENT_NAME` env var):
+
 1. **Automatic dispatch** (default): Leave `AGENT_NAME` blank, LiveKit routes to available agent
 2. **Explicit dispatch**: Set `AGENT_NAME` to target a specific agent
 
@@ -154,6 +161,7 @@ The agent name flows from env → `app-config.ts` → session configuration → 
 ### Component Customization
 
 To modify Agents UI components:
+
 1. Edit files directly in `components/agents-ui/`
 2. Override styles by passing Tailwind classes as props
 3. Components extend standard HTML attributes (e.g., `HTMLAttributes<HTMLDivElement>`)

@@ -40,3 +40,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 測試結果
+playwright-report/
+test-results/
+
+# AI/工具快取
+.claude/
+.playwright-mcp/
+
+# 避免鎖定檔衝突 (如果你決定用 pnpm，就排除 npm 的 lock檔)
+package-lock.json
